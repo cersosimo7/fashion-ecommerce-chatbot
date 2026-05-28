@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Persona Links</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-label="Presentacion">
+        <div>
+          <p class="eyebrow">Persona Links</p>
+          <h1>Productos de Mercado Libre ordenados por estética.</h1>
+        </div>
+        <label class="search">
+          <span>Buscar</span>
+          <input id="searchInput" type="search" placeholder="zapatillas, negro, starboy..." />
+        </label>
+      </section>
+
+      <section class="chatbot chat-primary" aria-label="Chatbot Cerebras">
+        <div class="chat-intro">
+          <div>
+            <p class="eyebrow">Asistente de estilo</p>
+            <h2>Armá tu look con Cerebras</h2>
+          </div>
+          <p>Preguntale por outfits, estéticas o cómo combinar productos de Mercado Libre.</p>
+        </div>
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="chat-bubble bot">Hola, soy tu asistente de estilo. Decime qué vibra querés armar.</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" placeholder="Ej: outfit starboy con zapatillas negras" autocomplete="off" required />
+          <button type="submit">Enviar</button>
+        </form>
+        <small id="chatStatus" aria-live="polite"></small>
+      </section>
+
+      <section class="layout">
+        <aside class="filters" aria-label="Filtros">
+          <form id="linkImportForm" class="import-box">
+            <div>
+              <span class="block-title solo">Agregar link</span>
+              <p>Pega un link de Mercado Libre para mostrarlo como producto.</p>
+            </div>
+            <input id="productLinkInput" type="url" placeholder="https://meli.la/..." required />
+            <button type="submit">Mostrar producto</button>
+            <small id="importMessage" aria-live="polite"></small>
+          </form>
+
+          <div class="filter-block">
+            <div class="block-title">
+              <span>Personalidad</span>
+              <button id="clearFilters" type="button">Reset</button>
+            </div>
+            <div id="personaFilters" class="chip-grid"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="block-title solo">Categoría</span>
+            <div id="categoryFilters" class="segmented"></div>
+          </div>
+
+          <div class="filter-block">
+            <span class="block-title solo">Construcción de personaje</span>
+            <label class="toggle">
+              <input id="signatureOnly" type="checkbox" />
+              <span>Solo piezas con energía protagonista</span>
+            </label>
+          </div>
+        </aside>
+
+        <section class="catalog-panel">
+          <div class="catalog-head">
+            <div>
+              <h2>Productos enlazados</h2>
+              <p id="resultCount">0 productos</p>
+            </div>
+            <select id="sortSelect" aria-label="Ordenar productos">
+              <option value="match">Mejor match</option>
+              <option value="name">Nombre</option>
+              <option value="persona">Más personalidad</option>
+            </select>
+          </div>
+          <div id="productGrid" class="product-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js?v=5"></script>
+  </body>
+</html>
